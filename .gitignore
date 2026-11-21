@@ -1,0 +1,51 @@
+# Data, model binaries and local research inputs
+/data/
+/models/**/*.txt
+*.parquet
+*.zip
+.aqi-validation/
+
+# Partial downloads
+*.part
+*.partial
+*.crdownload
+
+# Secrets and credentials
+.env*
+*.key
+*.pem
+.cdsapirc
+credentials*.json
+
+# Dependencies
+.venv/
+node_modules/
+
+# Build and test output
+dist/
+coverage/
+.coverage
+*.tsbuildinfo
+test-results/
+playwright-report/
+blob-report/
+
+# Caches, logs and temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.tmp/
+*.log
+.DS_Store
+Thumbs.db
+
+# Impeccable and other local AI tooling
+.impeccable/
+.playwright-mcp/
+.taste-skill/
+.claude/settings.local.json
+.claude/skills/
+.agents/skills/
