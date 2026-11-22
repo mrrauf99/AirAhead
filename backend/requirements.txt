@@ -1,0 +1,5 @@
+fastapi==0.168.5
+uvicorn==0.58.0
+duckdb==2.0.1
+lightgbm==4.6.0
+numpy==2.1.3
