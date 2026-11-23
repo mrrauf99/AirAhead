@@ -1,0 +1,284 @@
+{
+  "status": "Historical demo \u00b7 retrospective validation",
+  "input": "gs://aqi_dataset_2000_2025/us_county_aqi_daily_2000_2025.parquet",
+  "generation": 1798303229475055,
+  "python": "3.13.15",
+  "versions": {
+    "duckdb": "1.5.6",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "google-cloud-storage": "3.13.1",
+    "matplotlib": "3.10.0",
+    "optuna": "4.9.0"
+  },
+  "features": [
+    "latest_aqi",
+    "latitude",
+    "longitude",
+    "geo_missing",
+    "pollutants_missing",
+    "target_month",
+    "target_weekday",
+    "season_sin",
+    "season_cos",
+    "pm25_88101_1h_mean",
+    "pm25_88101_1h_max",
+    "pm25_88101_24h_mean",
+    "pm25_88101_24h_max",
+    "pm25_88502_1h_mean",
+    "pm25_88502_1h_max",
+    "pm25_88502_24h_mean",
+    "pm25_88502_24h_max",
+    "pm10_24h_mean",
+    "pm10_24h_max",
+    "o3_8h_mean",
+    "o3_8h_max",
+    "no2_1h_mean",
+    "no2_1h_max",
+    "so2_1h_mean",
+    "so2_1h_max",
+    "so2_3h_mean",
+    "so2_3h_max",
+    "co_1h_mean",
+    "co_1h_max",
+    "co_8h_mean",
+    "co_8h_max",
+    "aqi_lag_1",
+    "aqi_lag_2",
+    "aqi_lag_3",
+    "aqi_lag_7",
+    "aqi_lag_14",
+    "aqi_lag_30",
+    "aqi_mean_7",
+    "aqi_std_7",
+    "aqi_count_7",
+    "aqi_mean_30",
+    "aqi_std_30",
+    "aqi_count_30",
+    "ozone_mean_7",
+    "pm25_mean_7"
+  ],
+  "dtype": "float32",
+  "target": "aqi_next_day",
+  "reporting_delay_days": 0,
+  "prediction": "Clip at zero. For events, round half up and flag AQI above 100.",
+  "splits": [
+    {
+      "purpose": "Training",
+      "first_target": "2000-01-02T00:00:00.000",
+      "last_target": "2021-12-31T00:00:00.000",
+      "examples": 6318137,
+      "counties": 1202,
+      "high_aqi_days": 190667
+    },
+    {
+      "purpose": "Early stopping",
+      "first_target": "2022-01-01T00:00:00.000",
+      "last_target": "2022-12-31T00:00:00.000",
+      "examples": 312966,
+      "counties": 943,
+      "high_aqi_days": 3267
+    },
+    {
+      "purpose": "Comparison",
+      "first_target": "2023-01-01T00:00:00.000",
+      "last_target": "2023-12-31T00:00:00.000",
+      "examples": 315393,
+      "counties": 941,
+      "high_aqi_days": 6033
+    }
+  ],
+  "reserved_years": [
+    2024,
+    2025
+  ],
+  "config": {
+    "seed": 42,
+    "threads": 8,
+    "duckdb_threads": 4,
+    "duckdb_memory": "10GB",
+    "batch_vectors": 32,
+    "max_trees": 1600,
+    "patience": 80
+  },
+  "tuning": {
+    "reference": "gs://aqi_dataset_2000_2025/aqi/comparison/379fceee83b54eca81458d00133511cb/manifest.json",
+    "manifest_generation": 1798340130515129,
+    "reference_model": "gs://aqi_dataset_2000_2025/aqi/comparison/379fceee83b54eca81458d00133511cb/LightGBM.txt",
+    "model_generation": 1798340131314574,
+    "trial_limit": 30,
+    "timeout_seconds": 3600,
+    "trial_counts": {
+      "COMPLETE": 30
+    },
+    "sampler": "TPESampler",
+    "pruner": "PercentilePruner",
+    "pruning_percentile": 75,
+    "startup_trials": 8,
+    "pruning_year": 2019,
+    "stride": 5,
+    "tree_cap": 500,
+    "fold_targets": [
+      2019,
+      2021
+    ],
+    "fold_mae": 8.371385927092042,
+    "best_params": {
+      "subsample_freq": 7,
+      "learning_rate": 0.02014927733307248,
+      "num_leaves": 124,
+      "min_child_samples": 152,
+      "reg_alpha": 4.370242251729036,
+      "reg_lambda": 5.588936593346949,
+      "colsample_bytree": 0.7809495485646134,
+      "subsample": 0.9816018612211901
+    },
+    "best_trial": 12
+  },
+  "models": {
+    "LightGBM-tuned": {
+      "library": "LightGBM",
+      "file": "LightGBM-tuned.txt",
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 0.7809495485646134,
+        "importance_type": "split",
+        "learning_rate": 0.02014927733307248,
+        "max_depth": -1,
+        "min_child_samples": 152,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 1600,
+        "n_jobs": 8,
+        "num_leaves": 124,
+        "objective": "regression_l1",
+        "random_state": 42,
+        "reg_alpha": 4.370242251729036,
+        "reg_lambda": 5.588936593346949,
+        "subsample": 0.9816018612211901,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 7,
+        "verbosity": -1,
+        "device_type": "cpu",
+        "deterministic": true,
+        "force_col_wise": true
+      },
+      "trees": 1598,
+      "seconds": 840.02
+    }
+  },
+  "shortlist": "LightGBM-tuned",
+  "better_baseline": "Persistence",
+  "metrics": {
+    "LightGBM-tuned": {
+      "MAE": 8.868737028,
+      "MAE gain": 1.3622795133,
+      "RMSE": 15.3017367695,
+      "R\u00b2": 0.5148242292,
+      "Recall": 0.1932703464,
+      "Precision": 0.6319783198,
+      "Missed": 4867,
+      "False alarms": 679
+    },
+    "LightGBM": {
+      "MAE": 8.8923254059,
+      "MAE gain": 1.3386911354,
+      "RMSE": 15.3172825012,
+      "R\u00b2": 0.5138379041,
+      "Recall": 0.1929388364,
+      "Precision": 0.6271551724,
+      "Missed": 4869,
+      "False alarms": 692
+    },
+    "Persistence": {
+      "MAE": 10.2310165413,
+      "MAE gain": 0.0,
+      "RMSE": 18.1594276035,
+      "R\u00b2": 0.3166834155,
+      "Recall": 0.4064312945,
+      "Precision": 0.4068359051,
+      "Missed": 3581,
+      "False alarms": 3575
+    },
+    "Climatology": {
+      "MAE": 12.31610245,
+      "MAE gain": -2.0850859087,
+      "RMSE": 19.9390920385,
+      "R\u00b2": 0.1761874433,
+      "Recall": 0.0613293552,
+      "Precision": 0.4842931937,
+      "Missed": 5663,
+      "False alarms": 394
+    }
+  },
+  "improvements": {
+    "LightGBM": {
+      "MAE improvement": 0.0235883779,
+      "MAE improvement (%)": 0.2652666966,
+      "RMSE improvement": 0.0155457318,
+      "RMSE improvement (%)": 0.1014914477,
+      "R\u00b2 improvement": 0.0009863251,
+      "R\u00b2 improvement (%)": 0.1919525824
+    },
+    "Persistence": {
+      "MAE improvement": 1.3622795133,
+      "MAE improvement (%)": 13.3151921686,
+      "RMSE improvement": 2.857690834,
+      "RMSE improvement (%)": 15.7366790211,
+      "R\u00b2 improvement": 0.1981408138,
+      "R\u00b2 improvement (%)": 62.5674740388
+    },
+    "Climatology": {
+      "MAE improvement": 3.447365422,
+      "MAE improvement (%)": 27.9907173228,
+      "RMSE improvement": 4.637355269,
+      "RMSE improvement (%)": 23.2576050105,
+      "R\u00b2 improvement": 0.3386367859,
+      "R\u00b2 improvement (%)": 192.2025653385
+    }
+  },
+  "files": [
+    "LightGBM-tuned.txt",
+    "best_params.json",
+    "trials.csv",
+    "tuning_curves.csv",
+    "early_stopping.csv",
+    "feature_importance.csv",
+    "scores.csv",
+    "improvements.csv",
+    "comparison.png",
+    "by_state.csv",
+    "by_month.csv"
+  ],
+  "release": {
+    "model_version": "d3f503e7bc844e30bfb4d09273528c3e",
+    "artifact": "aqi_next_day.txt",
+    "source": "gs://aqi_dataset_2000_2025/aqi/tuning/d3f503e7bc844e30bfb4d09273528c3e/LightGBM-tuned.txt",
+    "sha256": "eb8a90c7ab841ca818a48c5bda2f4228f19c22bc82eb070173934c4d6554f8e1",
+    "final_test": {
+      "manifest": "gs://aqi_dataset_2000_2025/aqi/evaluation/3bf612b83153423cb9f41436ff6894c9/manifest.json",
+      "target_years": [
+        2024,
+        2025
+      ],
+      "records": 634857,
+      "mae": 8.051746,
+      "rmse": 13.579457,
+      "r2": 0.519863,
+      "days_above_100": 7032,
+      "missed": 5517,
+      "false_alarms": 637
+    },
+    "preprocessing": {
+      "cutoff": "Same GEOID through local issue day-end. Publication times unverified.",
+      "calendar": "Issue plus one calendar day. ISO weekday 1-7. Angle = 2*pi*day_of_year/365.25.",
+      "lags": "1, 2, 3, 7, 14 and 30 calendar days before issue. No filling of gaps.",
+      "windows": "Inclusive 7 and 30 calendar days through issue. Ignore nulls, use sample standard deviation. Ozone 8h and PM2.5 88101 24h use daily means.",
+      "missing": "Keep NaN. Flag either coordinate missing. Count nulls among all 22 issue-day pollutant fields. No imputation or scaling.",
+      "display": "Clip at zero only. Round half up for display, category and guidance."
+    }
+  }
+}
