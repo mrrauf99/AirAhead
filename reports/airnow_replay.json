@@ -1,0 +1,87 @@
+{
+  "1": {
+    "published": 11517,
+    "matched": 5591,
+    "categories": 5591,
+    "correct": 4558,
+    "numeric": {
+      "pairs": 3471,
+      "mae": 10.344281186977817,
+      "rmse": 14.829745389405941,
+      "r2": 0.5181198056929317,
+      "above_100": 65,
+      "missed_100": 27,
+      "recall_100": 0.5846153846153846,
+      "precision_100": 0.5588235294117647
+    },
+    "category_agreement": 0.8152387766052585
+  },
+  "2": {
+    "published": 6481,
+    "matched": 3046,
+    "categories": 3046,
+    "correct": 2413,
+    "numeric": {
+      "pairs": 1258,
+      "mae": 10.739268680445152,
+      "rmse": 14.966417096270003,
+      "r2": 0.20899364282046595,
+      "above_100": 2,
+      "missed_100": 2,
+      "recall_100": 0.0,
+      "precision_100": 0.0
+    },
+    "category_agreement": 0.7921864740643467
+  },
+  "3": {
+    "published": 5494,
+    "matched": 2258,
+    "categories": 2258,
+    "correct": 1700,
+    "numeric": {
+      "pairs": 919,
+      "mae": 11.782372143634385,
+      "rmse": 16.191589589950752,
+      "r2": 0.1051076855107238,
+      "above_100": 2,
+      "missed_100": 2,
+      "recall_100": 0.0,
+      "precision_100": null
+    },
+    "category_agreement": 0.7528786536758193
+  },
+  "4": {
+    "published": 2217,
+    "matched": 1474,
+    "categories": 1474,
+    "correct": 1087,
+    "numeric": {
+      "pairs": 678,
+      "mae": 13.262536873156343,
+      "rmse": 17.778131142014193,
+      "r2": -0.003072417421273732,
+      "above_100": 1,
+      "missed_100": 1,
+      "recall_100": 0.0,
+      "precision_100": null
+    },
+    "category_agreement": 0.737449118046133
+  },
+  "5": {
+    "published": 1838,
+    "matched": 1251,
+    "categories": 1251,
+    "correct": 984,
+    "numeric": {
+      "pairs": 645,
+      "mae": 13.136434108527132,
+      "rmse": 17.539191994329542,
+      "r2": 0.011630533662662645,
+      "above_100": 1,
+      "missed_100": 1,
+      "recall_100": 0.0,
+      "precision_100": null
+    },
+    "category_agreement": 0.7865707434052758
+  }
+}
