@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "models": [
+    "eb8a90c7ab841ca818a48c5bda2f4228f19c22bc82eb070173934c4d6554f8e1",
+    "33bb820d79f85af46ad85e8454ddd3f104c2218b3fb70c1dd129a3843c696746"
+  ],
+  "rule": "Positive county R2 chosen after inspecting 2026 results",
+  "counties": {
+    "19137": {
+      "leads": {
+        "1": {
+          "radius": 19,
+          "coverage": 0.9655172413793104,
+          "pairs": 58
+        }
+      },
+      "offset": -6,
+      "sites": "191370002/OZONE-8HR,191370002/PM2.5-24hr"
+    },
+    "19177": {
+      "leads": {
+        "1": {
+          "radius": 21,
+          "coverage": 0.9827586206896551,
+          "pairs": 58
+        }
+      },
+      "offset": -6,
+      "sites": "191770006/OZONE-8HR,191770006/PM2.5-24hr"
+    },
+    "22051": {
+      "leads": {
+        "1": {
+          "radius": 18,
+          "coverage": 0.9152542372881356,
+          "pairs": 59
+        }
+      },
+      "offset": -6,
+      "sites": "220511001/OZONE-8HR,220511001/PM2.5-24hr"
+    },
+    "22057": {
+      "leads": {
+        "1": {
+          "radius": 19,
+          "coverage": 0.9661016949152542,
+          "pairs": 59
+        },
+        "2": {
+          "radius": 18,
+          "coverage": 0.9310344827586207,
+          "pairs": 58
+        },
+        "9": {
+          "radius": 26,
+          "coverage": 0.9411764705882353,
+          "pairs": 51
+        },
+        "10": {
+          "radius": 25,
+          "coverage": 0.96,
+          "pairs": 50
+        },
+        "11": {
+          "radius": 25,
+          "coverage": 0.9591836734693877,
+          "pairs": 49
+        },
+        "12": {
+          "radius": 20,
+          "coverage": 0.9166666666666666,
+          "pairs": 48
+        },
+        "13": {
+          "radius": 20,
+          "coverage": 0.9148936170212766,
+          "pairs": 47
+        },
+        "14": {
+          "radius": 19,
+          "coverage": 0.9130434782608695,
+          "pairs": 46
+        },
+        "15": {
+          "radius": 19,
+          "coverage": 0.9111111111111111,
+          "pairs": 45
+        },
+        "16": {
+          "radius": 19,
+          "coverage": 0.9090909090909091,
+          "pairs": 44
+        },
+        "17": {
+          "radius": 20,
+          "coverage": 0.9069767441860465,
+          "pairs": 43
+        }
+      },
+      "offset": -6,
+      "sites": "220570004/OZONE-8HR,220570004/PM2.5-24hr"
+    },
+    "22063": {
+      "leads": {
+        "1": {
+          "radius": 20,
+          "coverage": 0.9272727272727272,
+          "pairs": 55
+        }
+      },
+      "offset": -6,
+      "sites": "220630002/OZONE-8HR,220630002/PM2.5-24hr"
+    },
+    "22073": {
+      "leads": {
+        "1": {
+          "radius": 18,
+          "coverage": 0.9795918367346939,
+          "pairs": 49
+        },
+        "15": {
+          "radius": 18,
+          "coverage": 0.9743589743589743,
+          "pairs": 39
+        },
+        "16": {
+          "radius": 19,
+          "coverage": 0.9736842105263158,
+          "pairs": 38
+        },
+        "17": {
+          "radius": 18,
+          "coverage": 0.972972972972973,
+          "pairs": 37
+        },
+        "18": {
+          "radius": 19,
+          "coverage": 0.9722222222222222,
+          "pairs": 36
+        },
+        "19": {
+          "radius": 17,
+          "coverage": 0.9714285714285714,
+          "pairs": 35
+        },
+        "20": {
+          "radius": 16,
+          "coverage": 0.9705882352941176,
+          "pairs": 34
+        },
+        "21": {
+          "radius": 16,
+          "coverage": 0.9090909090909091,
+          "pairs": 33
+        },
+        "22": {
+          "radius": 16,
+          "coverage": 0.90625,
+          "pairs": 32
+        },
+        "24": {
+          "radius": 17,
+          "coverage": 0.9666666666666667,
+          "pairs": 30
+        }
+      },
+      "offset": -6,
+      "sites": "220730004/OZONE-8HR,220730004/PM2.5-24hr"
+    },
+    "23001": {
+      "leads": {
+        "1": {
+          "radius": 11,
+          "coverage": 0.95,
+          "pairs": 60
+        }
+      },
+      "offset": -5,
+      "sites": "230010011/PM10-24hr,230010011/PM2.5-24hr,230010014/OZONE-8HR"
+    },
+    "23017": {
+      "leads": {
+        "1": {
+          "radius": 15,
+          "coverage": 0.9782608695652174,
+          "pairs": 46
+        }
+      },
+      "offset": -5,
+      "sites": "230172011/PM2.5-24hr,230173002/OZONE-8HR"
+    },
+    "28033": {
+      "leads": {
+        "1": {
+          "radius": 13,
+          "coverage": 0.9482758620689655,
+          "pairs": 58
+        },
+        "2": {
+          "radius": 20,
+          "coverage": 0.9655172413793104,
+          "pairs": 58
+        },
+        "3": {
+          "radius": 19,
+          "coverage": 0.9649122807017544,
+          "pairs": 57
+        }
+      },
+      "offset": -6,
+      "sites": "280330002/OZONE-8HR,280330002/PM2.5-24hr"
+    },
+    "28059": {
+      "leads": {
+        "1": {
+          "radius": 14,
+          "coverage": 0.9137931034482759,
+          "pairs": 58
+        }
+      },
+      "offset": -6,
+      "sites": "280590006/OZONE-8HR,280590006/PM2.5-24hr"
+    },
+    "36001": {
+      "leads": {
+        "1": {
+          "radius": 25,
+          "coverage": 0.9830508474576272,
+          "pairs": 59
+        }
+      },
+      "offset": -5,
+      "sites": "360010005/PM2.5-24hr,360010012/OZONE-8HR"
+    },
+    "36029": {
+      "leads": {
+        "1": {
+          "radius": 29,
+          "coverage": 1.0,
+          "pairs": 59
+        }
+      },
+      "offset": -5,
+      "sites": "360290002/OZONE-8HR,360290005/PM2.5-24hr"
+    },
+    "36067": {
+      "leads": {
+        "1": {
+          "radius": 20,
+          "coverage": 0.9803921568627451,
+          "pairs": 51
+        }
+      },
+      "offset": -5,
+      "sites": "360671015/OZONE-8HR,360671015/PM2.5-24hr"
+    },
+    "49005": {
+      "leads": {
+        "1": {
+          "radius": 14,
+          "coverage": 0.9285714285714286,
+          "pairs": 56
+        }
+      },
+      "offset": -7,
+      "sites": "490050007/OZONE-8HR,490050007/PM2.5-24hr"
+    },
+    "49013": {
+      "leads": {
+        "1": {
+          "radius": 28,
+          "coverage": 0.9787234042553191,
+          "pairs": 47
+        }
+      },
+      "offset": -7,
+      "sites": "490130002/OZONE-8HR,490130002/PM10-24hr,490130002/PM2.5-24hr,490137011/OZONE-8HR"
+    },
+    "47093": {
+      "leads": {
+        "2": {
+          "radius": 26,
+          "coverage": 0.9259259259259259,
+          "pairs": 54
+        },
+        "3": {
+          "radius": 29,
+          "coverage": 0.9811320754716981,
+          "pairs": 53
+        }
+      },
+      "offset": -5,
+      "sites": "470930021/OZONE-8HR,470931013/PM2.5-24hr,470931020/OZONE-8HR,470931020/PM2.5-24hr"
+    },
+    "22071": {
+      "leads": {
+        "5": {
+          "radius": 25,
+          "coverage": 0.9811320754716981,
+          "pairs": 53
+        }
+      },
+      "offset": -6,
+      "sites": "220710012/PM10-24hr,220710012/PM2.5-24hr,220710021/PM2.5-24hr"
+    },
+    "19103": {
+      "leads": {
+        "20": {
+          "radius": 33,
+          "coverage": 1.0,
+          "pairs": 38
+        }
+      },
+      "offset": -6,
+      "sites": "191032001/PM2.5-24hr"
+    },
+    "18063": {
+      "leads": {
+        "23": {
+          "radius": 19,
+          "coverage": 0.9090909090909091,
+          "pairs": 33
+        },
+        "24": {
+          "radius": 19,
+          "coverage": 0.90625,
+          "pairs": 32
+        }
+      },
+      "offset": -5,
+      "sites": "180630004/OZONE-8HR"
+    }
+  }
+}
