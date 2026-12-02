@@ -1,0 +1,20 @@
+/* AirAhead design tokens */
+:root {
+  --night: #103639;
+  --fog: #c2dad7;
+  --rule: #38595b;
+  --paper: #f6f8f7;
+  --ink: #142f32;
+  --sky: #e8f6fa;
+  --mint: #e4f4ef;
+  --teal: #00796d;
+  --muted: #516566;
+  --width: 1140px;
+  --radius: 20px;
+  --band0: #39b979;
+  --band1: #f2c12e;
+  --band2: #f58c40;
+  --band3: #e95453;
+  --band4: #9963ab;
+  --band5: #852e51;
+}
