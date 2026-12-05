@@ -1,0 +1,170 @@
+{
+  "aqi-guide": {
+    "title": "AQI guide",
+    "intro": "The US Air Quality Index (AQI) describes outdoor air pollution. Higher numbers mean greater health risk.",
+    "sections": [
+      {
+        "heading": "The six AQI categories",
+        "text": "Find the range that includes the displayed AQI. For example, 100 is Moderate and 101 is Unhealthy for Sensitive Groups.",
+        "scale": true,
+        "link": "EPA AQI basics",
+        "to": "basics"
+      },
+      {
+        "heading": "Hourly and daily AQI",
+        "text": "Hourly forecast shows modeled air quality near a city. County forecast estimates a daily AQI for a county. Air quality varies by place and hour."
+      },
+      {
+        "heading": "Outdoor activities",
+        "text": "County estimates don’t identify the pollutant driving the AQI. Check local conditions before making plans. Use the official guides for ozone and particle pollution.",
+        "link": "Official activity guides",
+        "to": "guides"
+      }
+    ]
+  },
+  "methodology": {
+    "title": "Methodology",
+    "intro": "Hourly forecast uses modeled city AQI from Open-Meteo. County forecast and Historical use AirAhead’s LightGBM models to estimate daily county AQI.",
+    "sections": [
+      {
+        "heading": "Forecast methods",
+        "sections": [
+          {
+            "heading": "Hourly city forecasts",
+            "text": "We display up to 12 past hours, the current hour and the next 72 hours from Copernicus CAMS Global in the city’s time zone. An hour without data appears as unavailable."
+          },
+          {
+            "heading": "County forecasts",
+            "text": "County forecast uses the highest modeled hourly AQI for each of 31 complete days through yesterday, in local standard time. The research model counts from yesterday, so leads of 2–30 days cover tomorrow through 29 days from today. Live estimates have no reliable error range.",
+            "countyEvaluation": true
+          },
+          {
+            "heading": "Historical estimates",
+            "text": "Historical uses archived AQI, pollutant readings, geography and calendar dates. The issue date falls one to 30 calendar days before the target date. We assume readings were available by the end of the local issue day. Publication times remain unverified."
+          },
+          {
+            "heading": "Next-day accuracy",
+            "text": "We trained the next-day model on 2000–2021, used 2022–2023 for validation and tested on 2024–2025. Across 634,857 test comparisons, the average absolute error was 8.05 AQI points. The model missed 5,517 of 7,032 days above 100."
+          },
+          {
+            "heading": "Two to 30 days ahead",
+            "text": "We refitted the research model through 2020, including a year previously used for validation. Historical testing required both dates to fall in 2021–2025. Average absolute error grew from 10.08 points at two days to 11.05 at 30 days."
+          },
+          {
+            "heading": "Reading historical results",
+            "text": "Training and refit examples come from periods the model learned from. Validation helped select the model. Testing measured performance on held-out dates. Historical errors describe past results across counties and cannot tell you how accurate a county forecast will be."
+          }
+        ]
+      },
+      {
+        "heading": "Data Sources & Provenance",
+        "id": "data-sources",
+        "text": "Hourly forecast and County forecast use Open-Meteo CAMS Global data. Historical compares estimates with recorded county AQI.",
+        "sections": [
+          {
+            "heading": "Hourly forecast · Open-Meteo and Copernicus CAMS Global",
+            "text": "Open-Meteo provides the hourly US AQI and modeled concentrations from Copernicus CAMS Global at a grid point near the selected city."
+          },
+          {
+            "heading": "County forecast · Open-Meteo and Copernicus CAMS Global",
+            "text": "Open-Meteo supplies modeled hourly US AQI from Copernicus CAMS Global. One grid point represents each county. Missing or incomplete days can prevent an estimate. Monitor-specific pollutant readings remain unavailable."
+          },
+          {
+            "heading": "Historical · EPA AirData",
+            "text": "The US Environmental Protection Agency publishes daily county AQI and pollutant readings from monitoring sites. These records supply historical model inputs, trends and observed comparisons.",
+            "link": "EPA AirData downloads",
+            "to": "airData"
+          },
+          {
+            "heading": "US Census Bureau",
+            "text": "Historical matches five-digit county codes to Census Gazetteers and boundary changes from 2000 through 2025. County forecast uses 2025 geography for 3,144 counties and equivalents across all 50 states and Washington, DC.",
+            "link": "Census Gazetteer files",
+            "to": "census"
+          },
+          {
+            "heading": "Gaps in the archive",
+            "text": "Historical search requires matching geography and monitoring coverage for the selected year. Connecticut has gaps in 2022–2025. We exclude a mobile ferry monitor in Maine because its registry address cannot establish where it took a reading."
+          },
+          {
+            "heading": "AirNow",
+            "text": "AirNow publishes current US air quality and official alerts. Use it to check local conditions.",
+            "link": "Current air quality on AirNow",
+            "to": "airnow"
+          }
+        ]
+      }
+    ]
+  },
+  "about": {
+    "title": "About AirAhead",
+    "intro": "AirAhead shows hourly estimates for selected US cities and daily forecasts for US counties.",
+    "sections": [
+      {
+        "heading": "Explore a city",
+        "text": "Choose a city and move the slider to see hourly modeled AQI, pollutants and activity advice."
+      },
+      {
+        "heading": "Choose a county",
+        "text": "Use County forecast for daily estimates. Use Historical to compare a past estimate with the AQI recorded for the same county and date."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Common questions",
+    "intro": "Find a location, choose a date and interpret missing readings.",
+    "sections": [
+      {
+        "heading": "Why can’t I find my location?",
+        "text": "Hourly forecast lists selected cities. For other places, open County forecast or Historical and search by county and state. Historical requires monitoring coverage and matching boundaries for the selected year."
+      },
+      {
+        "heading": "Why can’t I choose today?",
+        "text": "County forecast starts tomorrow. For this hour, choose a city in Hourly forecast. Historical covers January 1, 2000 through December 31, 2025."
+      },
+      {
+        "heading": "Why is there a gap in the chart?",
+        "text": "A break means the reading is missing. Historical needs an AQI reading on the issue date to make an estimate. If the target reading is missing, the comparison stays unavailable. A later reading never fills the gap."
+      },
+      {
+        "heading": "What does an absolute error of 17 mean?",
+        "text": "For Los Angeles County, the June 20, 2023 estimate for June 21 was 83. The county recorded 100. The estimate was 17 AQI points low. Absolute error measures the size of the difference in either direction."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "AirAhead works without an account or GPS permission.",
+    "sections": [
+      {
+        "heading": "Searching for a location",
+        "text": "Your browser filters city and county names as you type. The server receives the selected city ID or the county code and, where needed, a date and forecast horizon."
+      },
+      {
+        "heading": "Saved preferences",
+        "text": "When browser storage is available, AirAhead remembers your selected city and theme on this device. Clear site data to remove them. County selections reset on reload. AirAhead uses no tracking cookies or third-party analytics."
+      },
+      {
+        "heading": "Server requests and external sites",
+        "text": "Server logs may include your IP address and the requested URL. For Hourly forecast and County forecast, the server requests modeled air quality for the selected location from Open-Meteo. External sites have their own privacy practices."
+      }
+    ]
+  },
+  "accessibility": {
+    "title": "Accessibility",
+    "intro": "Explore AirAhead with a keyboard, written AQI categories and your device’s motion settings.",
+    "sections": [
+      {
+        "heading": "Navigate with the keyboard",
+        "text": "Press Tab to reach the skip link or move between controls. Press Enter to follow a link or activate a button. Escape closes an open menu or dialog."
+      },
+      {
+        "heading": "Explore hourly and daily readings",
+        "text": "In Hourly forecast, focus the hour slider and use the arrow keys, or open the hourly readings table. In Historical, use the chart’s arrow keys to inspect readings and the target comparison."
+      },
+      {
+        "heading": "Color and motion",
+        "text": "AQI numbers appear alongside written categories so you can read the result without relying on color. Turn on reduced motion in your device settings to limit animation."
+      }
+    ]
+  }
+}
