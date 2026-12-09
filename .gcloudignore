@@ -1,0 +1,21 @@
+# Files uploaded by `gcloud run deploy --source .`.
+# Without this file gcloud follows .gitignore and leaves out the data and models.
+*
+!Dockerfile
+!.dockerignore
+!backend/
+!backend/**
+!src/
+!src/**
+!data/
+!data/aqi_dataset.parquet
+!data/counties.parquet
+!data/live_geography.json
+!models/
+!models/*.txt
+!models/*.json
+!reports/
+!reports/replay_errors.json
+!reports/meteo_validation_2026.json
+backend/test_*.py
+**/__pycache__/

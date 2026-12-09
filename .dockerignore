@@ -1,0 +1,17 @@
+# Send only what the Dockerfile copies.
+*
+!backend
+!src
+!data
+!models
+!reports
+backend/test_*.py
+**/__pycache__
+data/*
+!data/aqi_dataset.parquet
+!data/counties.parquet
+!data/live_geography.json
+models/*.ipynb
+reports/*
+!reports/replay_errors.json
+!reports/meteo_validation_2026.json
