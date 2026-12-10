@@ -140,7 +140,7 @@ npm.cmd --prefix frontend test
 
 Oxlint 1.99.0 checks the application, tests and Vite and Playwright configurations. [The lint configuration](frontend/.oxlintrc.json) keeps the nine rules from the previous ESLint setup as errors, including both React Hooks checks. Strict TypeScript checks unused locals and parameters.
 
-The browser tests use installed Chrome and start an isolated API on port 8019. Build first so FastAPI serves the current bundle. The tests cover county search by keyboard, retry after an archive error, and the historical label and next-day dates during a pending request. They also check that the app rejects forecasts marked nonhistorical. Project-local Playwright and Chrome DevTools MCP servers are configured in `.codex/config.toml` and use the dependencies installed by the frontend.
+The browser tests use installed Chrome and start an isolated API on port 8019. Build first so FastAPI serves the current bundle. The tests cover county search by keyboard, retry after an archive error, and the historical label and next-day dates during a pending request. They also check that the app rejects forecasts marked nonhistorical.
 
 The previous frontend migration passed a clean install, all nine lint rules across 19 files, strict type checking, the production build, 11 backend tests and 18 Chrome tests. The Los Angeles example retained its June 20, 2023 issue date, June 21 target, prediction of 83 and observation of 100.
 
@@ -217,5 +217,3 @@ The historical demo serves the 1,598-tree LightGBM model from tuning run `d3f503
 See the [model evaluation](reports/aqi_model_evaluation.md) for validation, final performance, missed peaks and both baselines.
 
 The React 19 frontend uses separate FastAPI response types for experimental and historical LightGBM estimates. Category definitions follow [EPA AQI Basics](https://www.airnow.gov/aqi/aqi-basics/). General guidance links to [AirNow activity guides](https://www.airnow.gov/publications/activity-guides-publications/) for pollutant-specific information.
-
-See [AGENTS.md](AGENTS.md) for the model evaluation plan and development rules.
