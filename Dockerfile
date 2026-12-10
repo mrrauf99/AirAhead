@@ -1,4 +1,16 @@
-# Backend API for Cloud Run. Build from the project root.
+# Web app and API for one Cloud Run service. Build from the project root.
+FROM node:24-slim AS frontend
+
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund --fetch-retries=5 --fetch-retry-maxtimeout=120000
+COPY frontend/index.html frontend/tsconfig.json frontend/vite.config.ts ./
+COPY frontend/public public/
+COPY frontend/src src/
+# The city picker shares this list with the API.
+COPY backend/cities.json ../backend/
+RUN npm run build
+
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -22,6 +34,8 @@ COPY models/aqi_next_day.txt models/aqi_next_day_metadata.json \
 COPY reports/replay_errors.json reports/meteo_validation_2026.json reports/
 COPY src/*.py src/
 COPY backend/*.py backend/cities.json backend/
+# FastAPI serves the built app when this folder exists.
+COPY --from=frontend /app/frontend/dist frontend/dist/
 
 # DuckDB may spill large queries to .tmp in the working directory.
 RUN useradd --system --no-create-home app && mkdir .tmp && chown app .tmp

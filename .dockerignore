@@ -5,6 +5,15 @@
 !data
 !models
 !reports
+!frontend
+frontend/*
+!frontend/public
+!frontend/src
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
 backend/test_*.py
 **/__pycache__
 data/*

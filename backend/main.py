@@ -6,6 +6,7 @@ from threading import Lock
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
@@ -19,6 +20,8 @@ from src.next_day_inference import AQIModel, MODEL_PATH, DIRECT_PATH
 
 inference = Lock()
 app = FastAPI(title="AirAhead")
+# Cloud Run does not compress responses itself.
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.include_router(router)
 app.include_router(city_router)
 model = AQIModel() if MODEL_PATH.is_file() else None
@@ -105,6 +108,17 @@ def forecast(geoid: Geoid, issue: date | None = None, target: date | None = None
 
 dist = ROOT / "frontend" / "dist"
 if dist.is_dir():
+    @app.middleware("http")
+    async def cache_headers(request, call_next):
+        response = await call_next(request)
+        if response.headers.get("content-type", "").startswith("text/html"):
+            # Recheck pages so a new release never points at removed assets.
+            response.headers["Cache-Control"] = "no-cache"
+        elif request.url.path.startswith("/assets/") and response.status_code == 200:
+            # Vite puts a content hash in every asset name.
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return response
+
     # Let visitors open a guide directly or refresh a client-side route.
     def site_page():
         return FileResponse(dist / "index.html")

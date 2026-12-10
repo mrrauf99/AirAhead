@@ -17,5 +17,15 @@
 !reports/
 !reports/replay_errors.json
 !reports/meteo_validation_2026.json
+!frontend/
+!frontend/public/
+!frontend/public/**
+!frontend/src/
+!frontend/src/**
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
 backend/test_*.py
 **/__pycache__/

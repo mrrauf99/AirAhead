@@ -54,6 +54,24 @@ The demo reads `data/counties.parquet`, the integrated AQI archive and the [froz
 
 Run `python -m backend.gazetteers --rebuild` and restart FastAPI. The builder checks [uncompressed file hashes](backend/census_sha256.json) before replacing the lookup. To rebuild offline, keep the original uncompressed members in `data/` or the equivalent bytes in `data/census/YYYY.txt`. Source files are unnecessary at runtime.
 
+### Deploy to Cloud Run
+
+One service serves the React app and the API from the same origin, so the frontend keeps calling relative `/api/*` paths. The [Dockerfile](Dockerfile) builds `frontend/dist` with Node and copies it into the Python image. The three runtime data files and both models must be present locally, since Git does not carry them. Deploy from the project root and keep [.gcloudignore](.gcloudignore), or gcloud leaves those files out.
+
+```powershell
+docker build -t airahead:local .
+docker run --rm -p 8080:8080 --cpus 1 --memory 1g airahead:local
+```
+
+Replace `SERVICE` and `REGION` with the existing service. The first command adds a revision that receives no traffic and prints a test URL. The second moves traffic to it after that URL checks out.
+
+```powershell
+gcloud run deploy SERVICE --source . --region REGION --no-traffic --tag candidate
+gcloud run services update-traffic SERVICE --region REGION --to-latest
+```
+
+Set `OPEN_METEO_API_KEY` on the service to use the paid Open-Meteo endpoint. The serving code reads its data and models from the image and makes no Google Cloud Storage calls.
+
 ### Offline data restoration
 
 The local `AQI-offline-data.zip` beside the workspace contains the sample CSV, Census sources, AirNow research snapshots and retired collector inputs. Extract it from the project root before an offline rebuild or study that requires those files. The ZIP restores them to their original paths under `data/`.
